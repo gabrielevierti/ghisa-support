@@ -1,0 +1,12 @@
+Sito di Ghisa (pagina dell'app + privacy), pronto per GitHub Pages.
+
+1. Crea un repository, per esempio "ghisa", e caricaci questa cartella docs.
+2. Settings → Pages → Source: "Deploy from a branch", branch main, cartella /docs.
+3. Dopo un minuto è online su https://<tuo-utente>.github.io/ghisa/
+   La privacy è https://<tuo-utente>.github.io/ghisa/privacy.html (va in App Store Connect).
+
+Da sistemare:
+- INSERISCI-LA-TUA-EMAIL: in index.html (in fondo) e in privacy.html.
+- Quando l'app è online: in index.html sostituisci i due href="#" dei pulsanti App Store con il link dell'app,
+  e togli il commento alla riga <meta name="apple-itunes-app" ...> mettendo l'id dell'app
+  (così Safari su iPhone mostra il banner "Apri / Scarica").

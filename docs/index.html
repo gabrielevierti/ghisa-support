@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghisa – Palestra e Pasti sui tuoi turni</title>
+<meta name="description" content="Ghisa ti dice cosa allenare oggi e cosa mangiare, in base ai tuoi turni di lavoro. Gratis, senza pubblicità, senza account.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Ghisa – Palestra e Pasti">
+<meta property="og:description" content="L'allenamento di oggi sui tuoi turni, pasti a porzioni di mano, 60 livelli dalla ghisa al diamante.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Quando l'app è online, metti qui il suo id: <meta name="apple-itunes-app" content="app-id=0000000000"> -->
+<style>
+  :root {
+    --bg: #0a0a0c; --iron: #17171a; --iron2: #1f1f23; --rim: rgba(255,255,255,.09);
+    --coral: #ff6a4d; --pink: #e6345c; --text: #f5f5f7; --muted: #a1a1aa;
+    --grad: linear-gradient(135deg, #ff815c, #e6345c);
+    --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  .hero-clip { overflow: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: var(--round); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  .coral { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font: 900 12px/1 var(--round); letter-spacing: .18em; text-transform: uppercase; color: var(--coral); }
+  .muted { color: var(--muted); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(10,10,12,.72); border-bottom: 1px solid var(--rim); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 22px var(--round); }
+  .brand img { width: 34px; height: 34px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
+  nav .links a { text-decoration: none; color: var(--muted); }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav .links { display: none; } }
+
+  /* buttons */
+  .store { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 16px; background: var(--grad); color: #fff; text-decoration: none; font: 800 17px var(--round); box-shadow: 0 10px 30px rgba(255,106,77,.35); transition: transform .15s; }
+  .store:hover { transform: translateY(-2px); }
+  .store svg { width: 24px; height: 24px; }
+  .store small { display: block; font: 600 11px system-ui; opacity: .85; }
+  .ghost { display: inline-flex; padding: 14px 22px; border-radius: 16px; border: 1px solid var(--rim); background: var(--iron); text-decoration: none; font-weight: 700; }
+
+  /* hero */
+  .hero { position: relative; padding: 80px 0 40px; text-align: center; }
+  .hero::before { content: ""; position: absolute; inset: -200px -200px auto auto; width: 760px; height: 760px; background: radial-gradient(circle, rgba(255,106,77,.35), transparent 60%); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; right: -260px; top: 60px; width: 620px; height: 620px; border-radius: 50%; border: 26px solid rgba(255,106,77,.18); box-shadow: 0 0 0 60px rgba(255,255,255,.02); pointer-events: none; }
+  .hero > * { position: relative; }
+  .hero .plate { width: 132px; height: 132px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+  .hero h1 { font-size: clamp(44px, 8vw, 92px); margin: 22px 0 18px; }
+  .hero p.lead { font-size: clamp(18px, 2.4vw, 22px); max-width: 720px; margin: 0 auto 30px; color: var(--muted); }
+  .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .badges span { padding: 7px 14px; border-radius: 99px; background: var(--iron); border: 1px solid var(--rim); font-size: 14px; font-weight: 600; color: var(--muted); }
+  .phones { display: flex; justify-content: center; align-items: flex-start; gap: 0; margin: 60px auto 0; max-width: 980px; }
+  .phones img { width: 31%; max-width: 300px; filter: drop-shadow(0 30px 50px rgba(0,0,0,.6)); }
+  .phones img:nth-child(1), .phones img:nth-child(3) { margin-top: 60px; transform: scale(.92); }
+  .phones img:nth-child(1) { margin-right: -3%; } .phones img:nth-child(3) { margin-left: -3%; }
+  .phones img:nth-child(2) { z-index: 1; }
+
+  /* sections */
+  section { padding: 90px 0; }
+  .center { text-align: center; }
+  h2 { font-size: clamp(34px, 5vw, 56px); margin: 12px 0 16px; }
+  .sub { font-size: 19px; color: var(--muted); max-width: 680px; }
+  .center .sub { margin: 0 auto; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 46px; }
+  .card { background: linear-gradient(180deg, var(--iron2), #121214); border: 1px solid var(--rim); border-radius: 26px; padding: 26px; }
+  .card .ico { width: 50px; height: 50px; border-radius: 15px; background: var(--grad); display: grid; place-items: center; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(255,106,77,.25); }
+  .card .ico svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 21px; margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .split.rev .text { order: 2; }
+  .split img { width: 100%; max-width: 340px; display: block; margin: 0 auto; filter: drop-shadow(0 30px 50px rgba(0,0,0,.6)); }
+  .split ul { list-style: none; padding: 0; margin: 26px 0 0; }
+  .split li { position: relative; padding-left: 30px; margin: 12px 0; color: #d4d4d8; }
+  .split li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--coral); }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 36px; } .split.rev .text { order: 0; } }
+
+  /* leagues */
+  .leagues { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 50px; }
+  @media (max-width: 700px) { .leagues { grid-template-columns: repeat(3, 1fr); } }
+  .medal { text-align: center; }
+  .medal .m { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; position: relative; background: conic-gradient(from 300deg, var(--a), var(--b), var(--c), var(--b), var(--a)); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+  .medal .m::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #3d3d44, #141416 70%); }
+  .medal .m::after { content: ""; position: absolute; inset: 16px; border-radius: 50%; border: 3px solid var(--b); }
+  .medal .m span { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; font: 900 20px var(--round); color: var(--a); }
+  .medal b { display: block; font: 800 14px var(--round); }
+  .medal small { color: var(--muted); font-size: 12px; }
+
+  .privacy-strip { background: linear-gradient(135deg, rgba(255,106,77,.14), rgba(230,52,92,.06)); border: 1px solid var(--rim); border-radius: 30px; padding: 46px; }
+  .privacy-strip .grid { margin-top: 28px; }
+  .privacy-strip .card { background: rgba(10,10,12,.5); }
+
+  details { background: var(--iron); border: 1px solid var(--rim); border-radius: 20px; padding: 18px 22px; margin: 12px 0; }
+  summary { cursor: pointer; font: 800 18px var(--round); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--coral); font-weight: 900; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+
+  .cta { text-align: center; padding: 100px 0; }
+  .cta img { width: 110px; height: 110px; border-radius: 26px; box-shadow: 0 20px 50px rgba(255,106,77,.3); }
+  footer { border-top: 1px solid var(--rim); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer a { text-decoration: none; }
+  footer .right { margin-left: auto; display: flex; gap: 20px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/plate.png" alt="">Ghisa</a>
+    <div class="links">
+      <a href="#funzioni">Funzioni</a>
+      <a href="#livelli">Livelli</a>
+      <a href="#domande">Domande</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-clip"><header class="hero wrap">
+  <img class="plate" src="img/plate.png" alt="Il disco da 50 kg di Ghisa">
+  <h1>La palestra<br><span class="coral">sui tuoi turni.</span></h1>
+  <p class="lead">Ghisa ti dice cosa allenare oggi e cosa mangiare, in base a quando lavori: mattina, pomeriggio, notte o giorni alterni.</p>
+  <!-- Quando l'app è online, sostituisci # con il link dell'App Store (anche più sotto) -->
+  <a class="store" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.21z"/></svg><span><small>Scarica gratis su</small>App Store</span></a>
+  <div class="badges"><span>Gratis</span><span>Senza pubblicità</span><span>Senza account</span><span>iPhone</span></div>
+  <div class="phones">
+    <img src="img/02-allenamento.png" alt="Schermata Allenamento">
+    <img src="img/01-oggi.png" alt="Schermata Oggi">
+    <img src="img/04-progressi.png" alt="Schermata Progressi">
+  </div>
+</header></div>
+
+<section id="funzioni">
+  <div class="wrap center">
+    <div class="eyebrow">Tutto quello che serve</div>
+    <h2>Si allena con te,<br><span class="coral">non contro di te.</span></h2>
+    <p class="sub">Niente abbonamenti, niente pubblicità, niente notifiche che rompono. Solo quello che serve per andare in palestra con costanza.</p>
+    <div class="grid" style="text-align:left;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Sui tuoi turni</h3><p>Orari qualsiasi, anche di notte o a rotazione. Ti dice quando allenarti e cosa mangiare, giorno per giorno.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></div><h3>Esercizi animati</h3><p>Una figura mostra come si fa ogni esercizio, con i muscoli che lavorano in evidenza.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Pasti a mano</h3><p>Porzioni misurate con palmo, pugno e mano a coppa. Niente bilancia, niente app che pesa tutto.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><h3>60 livelli</h3><p>Dalla ghisa grezza al diamante. Chi si allena sale, chi salta scende. Le pause per ferie non contano.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>La tua palestra</h3><p>Trovala sulla mappa, guarda chi si allena con te e sfidate le altre palestre ogni mese.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg></div><h3>Widget e Live Activity</h3><p>L'allenamento di oggi sulla Home, il recupero sulla schermata bloccata e nella Dynamic Island.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="text">
+      <div class="eyebrow">Allenamento</div>
+      <h2>Vedi come si fa.<br><span class="coral">Poi fallo.</span></h2>
+      <p class="sub">Un programma su misura per il tuo obiettivo, o uno di quelli pronti. Oppure le tue schede, con i tuoi esercizi.</p>
+      <ul>
+        <li>Peso e ripetizioni con un tocco, i carichi salgono da soli</li>
+        <li>Riscaldamento consigliato e calcolo dei dischi sul bilanciere</li>
+        <li>Programmi pronti: inizio da zero, solo manubri, corpo libero, forza</li>
+        <li>Apple Music dentro l'allenamento, senza uscire dall'app</li>
+      </ul>
+    </div>
+    <img src="img/02-allenamento.png" alt="Programma di allenamento">
+  </div>
+</section>
+
+<section>
+  <div class="wrap split rev">
+    <div class="text">
+      <div class="eyebrow">Pasti</div>
+      <h2>Si mangia<br><span class="coral">a porzioni di mano.</span></h2>
+      <p class="sub">Un menu già pronto per ogni giornata, che tiene conto di quando lavori e di quando ti alleni.</p>
+      <ul>
+        <li>Vegetariano, vegano, niente maiale, i 14 allergeni e il lattosio</li>
+        <li>I tuoi piatti, con i consigli per renderli completi</li>
+        <li>Lista della spesa della settimana, divisa per reparto</li>
+        <li>Segni cosa hai mangiato in due secondi, a occhio</li>
+      </ul>
+    </div>
+    <img src="img/03-pasti.png" alt="Menu del giorno">
+  </div>
+</section>
+
+<section id="livelli">
+  <div class="wrap center">
+    <div class="eyebrow">Livelli</div>
+    <h2>Dalla ghisa grezza<br><span class="coral">al diamante.</span></h2>
+    <p class="sub">60 livelli in 12 leghe, da "Divanista convinto" a "Dio della ghisa". La medaglia è il tuo avatar. Salti gli allenamenti? Perdi punti, e la medaglia scende.</p>
+    <div class="leagues">
+      <div class="medal"><div class="m" style="--a:#9e9e9e;--b:#6b6b6b;--c:#383838"><span>1</span></div><b>Ghisa grezza</b><small>Lv 1–5</small></div>
+      <div class="medal"><div class="m" style="--a:#b3c2d1;--b:#738599;--c:#384252"><span>6</span></div><b>Ferro</b><small>Lv 6–10</small></div>
+      <div class="medal"><div class="m" style="--a:#faa87a;--b:#cc7347;--c:#73381f"><span>11</span></div><b>Rame</b><small>Lv 11–15</small></div>
+      <div class="medal"><div class="m" style="--a:#f2c280;--b:#b88547;--c:#6b471f"><span>16</span></div><b>Bronzo</b><small>Lv 16–20</small></div>
+      <div class="medal"><div class="m" style="--a:#f5f5f5;--b:#bfc4cc;--c:#737885"><span>21</span></div><b>Argento</b><small>Lv 21–25</small></div>
+      <div class="medal"><div class="m" style="--a:#ffe68c;--b:#f2b833;--c:#99660d"><span>26</span></div><b>Oro</b><small>Lv 26–30</small></div>
+      <div class="medal"><div class="m" style="--a:#ffb899;--b:#ff6a4d;--c:#9e2933"><span>31</span></div><b>Corallo</b><small>Lv 31–35</small></div>
+      <div class="medal"><div class="m" style="--a:#99ffcc;--b:#21bf80;--c:#086140"><span>36</span></div><b>Smeraldo</b><small>Lv 36–40</small></div>
+      <div class="medal"><div class="m" style="--a:#9ed1ff;--b:#3373f2;--c:#142e80"><span>41</span></div><b>Zaffiro</b><small>Lv 41–45</small></div>
+      <div class="medal"><div class="m" style="--a:#dbb8ff;--b:#9961f2;--c:#4d248c"><span>46</span></div><b>Ametista</b><small>Lv 46–50</small></div>
+      <div class="medal"><div class="m" style="--a:#ff9eb8;--b:#e01f52;--c:#730824"><span>51</span></div><b>Rubino</b><small>Lv 51–55</small></div>
+      <div class="medal"><div class="m" style="--a:#d9ffff;--b:#ffc7f2;--c:#b3ccff"><span>56</span></div><b>Diamante</b><small>Lv 56–60</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="text">
+      <div class="eyebrow">Progressi</div>
+      <h2>Numeri che<br><span class="coral">ti fanno tornare.</span></h2>
+      <p class="sub">I grafici cambiano in base a cosa vuoi: dimagrire, diventare più forte, mettere massa o tonificare.</p>
+      <ul>
+        <li>Confronti con l'ultimo allenamento, il mese e l'anno</li>
+        <li>Il resoconto di ogni allenamento, da mettere nelle storie</li>
+        <li>Il tuo anno in palestra, a dicembre</li>
+        <li>Coach AI sul telefono, sugli iPhone compatibili</li>
+      </ul>
+    </div>
+    <img src="img/04-progressi.png" alt="Progressi e livelli">
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <div class="eyebrow">Palestra e amici</div>
+    <h2>Più bello<br><span class="coral">se siete in tanti.</span></h2>
+    <p class="sub">Tutto facoltativo: chi vuole allenarsi da solo non vede nemmeno la classifica.</p>
+    <div class="grid" style="text-align:left">
+      <div class="card"><h3>La tua palestra</h3><p>Chi sceglie lo stesso posto sulla mappa finisce insieme, senza codici. Re della settimana, Muletto umano e altri premi.</p></div>
+      <div class="card"><h3>Sfida del mese</h3><p>Ogni mese un tema: costanza, chili o punti. Contano i 10 migliori di ogni palestra, non quanti iscritti avete.</p></div>
+      <div class="card"><h3>Amici</h3><p>Segui chi vuoi e confronta i vostri numeri. Niente messaggi, niente notifiche: chi segui non lo sa nemmeno.</p></div>
+      <div class="card"><h3>Compagno</h3><p>Ti alleni con la tua ragazza o un amico? Le vostre settimane una accanto all'altra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy-strip">
+      <div class="eyebrow">Privacy</div>
+      <h2 style="font-size:clamp(30px,4vw,44px)">I tuoi dati restano tuoi.</h2>
+      <div class="grid">
+        <div class="card"><h3>Sul tuo iPhone</h3><p>Profilo, allenamenti e pasti restano sul telefono, con una copia nel tuo iCloud privato.</p></div>
+        <div class="card"><h3>Senza account</h3><p>Niente registrazioni né password. Cambi telefono? Ritrovi tutto da iCloud.</p></div>
+        <div class="card"><h3>Niente pubblicità</h3><p>Nessun tracciamento, nessuna analisi di terze parti. Una sola notifica, e solo se la accendi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="domande">
+  <div class="wrap" style="max-width:820px">
+    <div class="center"><div class="eyebrow">Domande</div><h2>Domande frequenti</h2></div>
+    <details><summary>È davvero gratis?</summary><p>Sì. Niente abbonamenti, niente acquisti nell'app, niente pubblicità.</p></details>
+    <details><summary>Serve un account?</summary><p>No. I dati restano sul tuo iPhone e nel tuo iCloud. Per la classifica basta un soprannome.</p></details>
+    <details><summary>Funziona se lavoro su turni o di notte?</summary><p>È fatta apposta: inserisci gli orari che vuoi, a settimana o a rotazione (per esempio giorni alterni). Se un giorno cambia, lo correggi con un tocco.</p></details>
+    <details><summary>Non sono mai andato in palestra. Fa per me?</summary><p>Sì: c'è il programma "Inizio da zero" con le macchine guidate, le figure che mostrano come si fa ogni esercizio e un glossario con le parole della palestra.</p></details>
+    <details><summary>Ho intolleranze o allergie.</summary><p>Puoi segnare i 14 allergeni, il lattosio e i cibi che non ti piacciono, e scegliere tra dieta vegetariana o vegana. Con un'allergia vera controlla sempre le etichette.</p></details>
+    <details><summary>Devo per forza entrare in classifica?</summary><p>No. La classifica è spenta finché non la accendi, e i punti e i livelli funzionano lo stesso.</p></details>
+    <details><summary>Su quali iPhone funziona?</summary><p>Su iPhone con iOS 17 o successivo. Il coach AI c'è sugli iPhone compatibili con Apple Intelligence.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <img src="img/icon.png" alt="Icona di Ghisa">
+    <h2 style="margin-top:28px">La ghisa <span class="coral">ti aspetta.</span></h2>
+    <p class="sub" style="margin:0 auto 30px">Scaricala, inserisci i tuoi turni e domani sai già cosa fare.</p>
+    <a class="store" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.21z"/></svg><span><small>Scarica gratis su</small>App Store</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gabriele Vierti</span>
+    <div class="right">
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:INSERISCI-LA-TUA-EMAIL">Contatti</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
